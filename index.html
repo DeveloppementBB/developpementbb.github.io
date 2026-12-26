@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Développement BB · Applications pour la faune et le territoire</title>
+<meta name="description" content="Développement BB conçoit au Québec des applications mobiles pour les chasseurs et les propriétaires de terres : GLC – Gestion Locale Du Chevreuil et Orignal Scan.">
+<meta property="og:title" content="Développement BB">
+<meta property="og:description" content="Des applications pensées pour la faune et le territoire du Québec : GLC et Orignal Scan.">
+<meta property="og:image" content="img/foret.jpg">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--marine:#0d1f33;--marine2:#14304d;--or:#e8641b;--orc:#f28c28;--ink:#14202b;--soft:#55636f;--fond:#ffffff;--gris:#f3f5f7}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--fond);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;line-height:1.05;margin:0 0 .45em}
+h1{font-size:clamp(38px,6vw,64px)}h2{font-size:clamp(30px,4vw,44px)}h3{font-size:26px}
+p{margin:0 0 .9em}
+a{color:var(--or)}
+img{max-width:100%;display:block}
+.in{max-width:1180px;margin:0 auto;padding:0 max(5vw,18px)}
+header{position:sticky;top:0;z-index:5;background:rgba(13,31,51,.96);backdrop-filter:blur(6px)}
+header .in{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.marque{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:700 22px "Barlow Condensed",sans-serif}
+.marque img{height:30px;width:auto;background:#fff;border-radius:6px;padding:3px 5px}
+nav{display:flex;gap:20px;flex-wrap:wrap}
+nav a{color:#dfe6ee;text-decoration:none;font-weight:600;font-size:15px}
+nav a:hover{color:var(--orc)}
+.hero{position:relative;color:#fff;background:var(--marine) url(img/foret.jpg) center/cover;min-height:min(78vh,640px);display:flex;align-items:flex-end}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,31,51,.55) 0%,rgba(13,31,51,.25) 40%,rgba(13,31,51,.92) 100%)}
+.hero .in{position:relative;padding-top:80px;padding-bottom:56px;width:100%}
+.hero p{font-size:20px;max-width:620px;color:#e8edf2}
+.tag{color:var(--orc);font-weight:700;margin-bottom:10px}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-block;padding:13px 22px;border-radius:8px;font-weight:700;text-decoration:none;min-height:44px}
+.btn.plein{background:var(--or);color:#fff}
+.btn.vide{border:2px solid #fff;color:#fff}
+.btn.marine{background:var(--marine);color:#fff}
+section{padding:clamp(48px,7vw,90px) 0}
+.trois{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:20px}
+.trois div{border-top:4px solid var(--or);padding-top:14px}
+.trois p{color:var(--soft)}
+.alt{background:var(--gris)}
+.app{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,64px);align-items:center;margin-top:40px}
+.app + .app{margin-top:80px}
+.app.inv .txt{order:2}
+.app .logo{height:88px;width:auto;margin-bottom:16px;background:var(--marine);border-radius:14px;padding:12px 16px}
+.app ul{padding-left:1.2em;margin:0 0 1em}
+.app li{margin-bottom:.3em}
+.ecrans{display:flex;gap:16px;justify-content:center}
+.ecrans img{width:min(46%,230px);border-radius:22px;box-shadow:0 18px 40px rgba(13,31,51,.25);border:6px solid #10161d}
+.ecrans img:nth-child(2){margin-top:40px}
+.prix{font-weight:700;color:var(--marine)}
+.liens{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.liens a{font-weight:700;font-size:15px;padding:10px 14px;border-radius:8px;border:2px solid var(--marine);color:var(--marine);text-decoration:none}
+.liens a.app-store{background:var(--marine);color:#fff}
+.engage{background:var(--marine);color:#fff}
+.engage .trois div{border-color:var(--orc)}
+.engage .trois p{color:#c9d4df}
+.contact .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+.carte{background:var(--gris);border-radius:12px;padding:24px}
+.carte a{display:block;padding:10px 0;font-weight:700;text-decoration:none;border-bottom:1px solid #dde3e9}
+.carte a:last-child{border:0}
+footer{background:#08141f;color:#9fb0c0;font-size:14px;padding:26px 0}
+footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer a{color:#dfe6ee}
+@media(max-width:820px){.trois,.app,.contact .in{grid-template-columns:minmax(0,1fr)}.app.inv .txt{order:0}nav{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="in">
+  <a class="marque" href="#"><img src="img/bb.png" alt="">Développement BB</a>
+  <nav aria-label="Sections"><a href="#services">Ce qu'on fait</a><a href="#applications">Applications</a><a href="#engagements">Engagements</a><a href="#contact">Contact</a></nav>
+ </div>
+</header>
+
+<div class="hero">
+ <div class="in">
+  <div class="tag">Programmation · Innovation · Faune</div>
+  <h1>Des applications pensées pour la faune et le territoire du Québec</h1>
+  <p>Développement BB conçoit des applications mobiles pour les chasseurs et les propriétaires de terres, à partir des données officielles du Québec : cadastre, cartes écoforestières et zones de chasse.</p>
+  <div class="btns"><a class="btn plein" href="#applications">Découvrir nos applications</a><a class="btn vide" href="#contact">Nous joindre</a></div>
+ </div>
+</div>
+
+<section id="services">
+ <div class="in">
+  <h2>Ce qu'on fait</h2>
+  <div class="trois">
+   <div><h3>Applications mobiles</h3><p>Des applications iPhone et Android simples à utiliser sur le terrain, même avec peu de réseau.</p></div>
+   <div><h3>Cartes et données ouvertes</h3><p>Lots du cadastre, cartes écoforestières, zones de chasse : on transforme les données publiques du Québec en outils clairs.</p></div>
+   <div><h3>Innovation</h3><p>Algorithmes d'analyse du territoire, statistiques de saison et outils de collaboration entre voisins.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="applications" class="alt">
+ <div class="in">
+  <h2>Nos applications</h2>
+
+  <div class="app">
+   <div class="txt">
+    <img class="logo" src="img/glc-logo.png" alt="Logo GLC">
+    <h3>GLC – Gestion Locale Du Chevreuil</h3>
+    <p>Gérer le chevreuil, ça marche mieux entre voisins. GLC rassemble les chasseurs et les propriétaires d'un même secteur autour de principes communs : RTLB volontaire, priorité aux femelles et respect entre voisins.</p>
+    <ul>
+     <li>Inscris ta terre en touchant tes lots sur la carte</li>
+     <li>Rejoins le groupe de ton secteur, ou crée le tien</li>
+     <li>Partage observations et récoltes avec ton groupe</li>
+     <li>Suis les statistiques de la saison : la gestion donne-t-elle des résultats ?</li>
+    </ul>
+    <p class="prix">Gratuit pour inscrire sa terre · GLC Pro 9,99 $ par année (prix de lancement)</p>
+    <div class="liens">
+     <a class="app-store" href="https://apps.apple.com/ca/app/gestion-locale-du-chevreuil/id6849117128">App Store</a>
+     <a href="https://glc-chevreuil.github.io/">Site de GLC</a>
+     <a href="https://www.facebook.com/profile.php?id=61597803184681">Facebook</a>
+    </div>
+    <p class="small" style="margin-top:10px;color:var(--soft);font-size:14px">Android : bientôt.</p>
+   </div>
+   <div class="ecrans"><img src="img/glc-carte.jpg" alt="Carte des lots dans GLC"><img src="img/glc-groupe.jpg" alt="Carte d'un groupe dans GLC"></div>
+  </div>
+
+  <div class="app inv">
+   <div class="txt">
+    <img class="logo" src="img/os-logo.png" alt="Logo Orignal Scan">
+    <h3>Orignal Scan</h3>
+    <p>L'application de chasse à l'orignal qui analyse les cartes écoforestières officielles pour révéler les emplacements les plus prometteurs de ton territoire.</p>
+    <ul>
+     <li>Caches et postes d'affût suggérés</li>
+     <li>Zones actives et salines</li>
+     <li>Parcours et chasse en groupe</li>
+    </ul>
+    <p class="prix">Version Pro 39,99 $ · paiement unique, aucun abonnement</p>
+    <div class="liens">
+     <a class="app-store" href="https://apps.apple.com/ca/app/orignalscan/id6770721658">App Store</a>
+     <a href="https://www.orignalscan.com/">Site d'Orignal Scan</a>
+     <a href="https://www.facebook.com/profile.php?id=61588826944605">Facebook</a>
+    </div>
+   </div>
+   <div class="ecrans"><img src="img/os-screenshot-hotspots.jpg" alt="Zones actives dans Orignal Scan"><img src="img/os-screenshot-affut.jpg" alt="Postes d'affût dans Orignal Scan"></div>
+  </div>
+ </div>
+</section>
+
+<section id="engagements" class="engage">
+ <div class="in">
+  <h2>Nos engagements</h2>
+  <div class="trois">
+   <div><h3>Conçu au Québec</h3><p>Par des chasseurs, pour les chasseurs d'ici, avec les zones, les règles et le vocabulaire du Québec.</p></div>
+   <div><h3>Vos données restent à vous</h3><p>Consentement clair, données minimales et retrait en tout temps, selon la Loi 25. Le GPS est retiré des photos avant l'envoi.</p></div>
+   <div><h3>Données officielles</h3><p>Nos cartes s'appuient sur les données publiques du gouvernement du Québec, mises à jour régulièrement.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="contact" class="contact">
+ <div class="in">
+  <div>
+   <h2>Nous joindre</h2>
+   <p>Une question, une idée, un partenariat ou un bogue à signaler ? Écris-nous, on répond rapidement.</p>
+   <p><a class="btn marine" href="mailto:developpementbb@gmail.com">developpementbb@gmail.com</a></p>
+  </div>
+  <div class="carte">
+   <a href="https://www.facebook.com/profile.php?id=61597515157656">Développement BB sur Facebook</a>
+   <a href="https://www.facebook.com/profile.php?id=61597803184681">GLC sur Facebook</a>
+   <a href="https://www.facebook.com/profile.php?id=61588826944605">Orignal Scan sur Facebook</a>
+  </div>
+ </div>
+</section>
+
+<footer>
+ <div class="in">
+  <span>© 2026 Développement BB · Québec</span>
+  <span><a href="https://glc-chevreuil.github.io/confidentialite/">Confidentialité GLC</a> · <a href="https://www.orignalscan.com/">Orignal Scan</a></span>
+ </div>
+</footer>
+
+</body>
+</html>
